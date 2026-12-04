@@ -814,13 +814,14 @@
   function showResult({ wakeScore = null, sec = null, snoozes = 0, isTest = false }) {
     const now = new Date();
     let log = null;
-    if (state.sleeping) {
+    // テスト鳴動では記録を作らず、おやすみモードも続ける
+    if (state.sleeping && !isTest) {
       log = { date: dateKey(now), bed: state.sleeping, wake: now.toISOString(), wakeScore, quizSec: sec, snoozes };
       state.logs = state.logs.filter(l => l.date !== log.date).concat(log);
       state.sleeping = null;
       save();
     }
-    $('#sleep-overlay').hidden = true;
+    $('#sleep-overlay').hidden = !state.sleeping;
     if (log) {
       const dur = logDuration(log);
       $('#result-duration').textContent = durText(dur);
