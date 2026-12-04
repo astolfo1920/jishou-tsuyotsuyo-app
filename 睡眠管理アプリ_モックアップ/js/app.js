@@ -684,7 +684,8 @@
       if (Math.random() < 0.5) { text = `${a} × ${b} + ${c}`; answer = a * b + c; }
       else { const x = rand(40, 99), y = rand(11, x - 1); text = `${x} − ${y}`; answer = x - y; }
     } else {
-      const a = rand(12, 39), b = rand(3, 9), c = rand(11, 99);
+      // テンキーにマイナスが無いので、答えが 1 以上になるように c を選ぶ
+      const a = rand(12, 39), b = rand(3, 9), c = rand(11, Math.min(99, a * b - 1));
       text = `${a} × ${b} − ${c}`; answer = a * b - c;
     }
     return { type: 'math', text, answer: String(answer) };
